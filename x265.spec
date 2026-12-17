@@ -60,6 +60,10 @@ This package contains the shared library development files.
 %prep
 %autosetup -p1
 
+%ifarch ppc64le
+sed -i 's/set(CMAKE_CXX_EXTENSIONS OFF)/set(CMAKE_CXX_EXTENSIONS ON)/' source/CMakeLists.txt
+%endif
+
 %build
 # High depth libraries (from source/h265.h):
 #   If the requested bitDepth is not supported by the linked libx265,
