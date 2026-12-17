@@ -1,11 +1,11 @@
 # Use old cmake macro
 %global __cmake_in_source_build 1
 
-%global     _so_version 217
+%global     _so_version 224
 
 Summary:    H.265/HEVC encoder
 Name:       x265
-Version:    4.3
+Version:    4.4
 Release:    1%{?dist}
 URL:        http://x265.org/
 # source/Lib/TLibCommon - BSD
@@ -14,11 +14,9 @@ URL:        http://x265.org/
 License:    GPLv2+ and BSD
 Source0:    https://github.com/Multicorewareinc/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
 
-# fix building as PIC
-Patch0:     x265-pic.patch
-Patch1:     x265-high-bit-depth-soname.patch
-Patch2:     x265-pkgconfig_path_fix.patch
-Patch3:     add_missing_include.patch
+Patch0:     x265-high-bit-depth-soname.patch
+Patch1:     x265-pkgconfig_path_fix.patch
+Patch2:     add_missing_include.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  git
@@ -71,7 +69,7 @@ This package contains the shared library development files.
 #     10bit: libx265_main10.so
 
 build() {
-%cmake -Wno-dev -G "Ninja" \
+%cmake -Wno-dev \
     -DCMAKE_POSITION_INDEPENDENT_CODE:BOOL=ON \
     -DCMAKE_SKIP_RPATH:BOOL=YES \
     -DENABLE_PIC:BOOL=ON \
@@ -154,6 +152,9 @@ done
 %{_libdir}/pkgconfig/x265.pc
 
 %changelog
+* Thu Dec 17 2026 Leigh Scott <leigh123linux@gmail.com> - 4.4-1
+- Update to 4.4
+
 * Fri Jul 31 2026 Leigh Scott <leigh123linux@gmail.com> - 4.3-1
 - Update to 4.3
 - Switch source to github URL
